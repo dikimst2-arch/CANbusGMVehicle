@@ -15,8 +15,8 @@ graph TD
     A["🚗 Sensor Kendaraan GM"] --> B["🔌 CANbox Decoder Hardware (GM308)"]
     B --> C["⚙️ Driver Serial Head Unit (com.tw.canuart / TWUtil)"]
     
-    C -->|IPC Binder Connection| D["🏢 com.tw.carinfoservice (Service System)"]
-    C -->|Direct Serial Stream (Channel 1281)| E["⚡ TWUtil Serial Input"]
+    C -->|"IPC Binder Connection"| D["🏢 com.tw.carinfoservice (Service System)"]
+    C -->|"Direct Serial Stream (Channel 1281)"| E["⚡ TWUtil Serial Input"]
     
     D --> F["📱 CANbus GM Vehicle App (MainActivity)"]
     E --> F
@@ -93,8 +93,8 @@ graph TD
     A["🚗 GM Vehicle Sensors"] --> B["🔌 CANbox Decoder Hardware (GM308)"]
     B --> C["⚙️ Head Unit Serial Driver (com.tw.canuart / TWUtil)"]
     
-    C -->|IPC Binder Connection| D["🏢 com.tw.carinfoservice (System Service)"]
-    C -->|Direct Serial Stream (Channel 1281)| E["⚡ TWUtil Serial Input"]
+    C -->|"IPC Binder Connection"| D["🏢 com.tw.carinfoservice (System Service)"]
+    C -->|"Direct Serial Stream (Channel 1281)"| E["⚡ TWUtil Serial Input"]
     
     D --> F["📱 CANbus GM Vehicle App (MainActivity)"]
     E --> F
