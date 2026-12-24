@@ -8,12 +8,28 @@
 
 Aplikasi Android khusus Head Unit Android (platform Topway / TW) untuk membaca dan menampilkan data real-time sensor kendaraan GM (General Motors) melalui komunikasi serial CANbus hardware dan System Service AIDL.
 
-### 🏗️ Arsitektur Alur Data (Data Flow Architecture)
+### 🧪 Lingkungan Pengujian (Tested Environment)
+
+Aplikasi ini dikembangkan dan diuji langsung pada konfigurasi berikut:
+
+| Komponen | Detail |
+| :--- | :--- |
+| **Head Unit** | Topway TS18, UIS8581A (octa-core Cortex-A55 @ 1.6 GHz), 3 GB RAM / 32 GB storage, 1024x600 |
+| **Android Version** | 10.0 |
+| **System Version** | `TS18.2.2_20241210.165912_WINDOW-THEME1` |
+| **MCU Version** | `Ts18.1.1-100-801-A5489D-251226(FT072)` |
+| **CAN Version** | `GM-RZ-09-0014-N1` |
+| **CarSetting Version** | `master_1025_241209` |
+| **Mobil** | 【entity-Chevrolet¦canonical_name=Chevrolet】 Trax 2016 LTZ 1.4 with 【entity-GM¦canonical_name=GM】 Raise CAN box |
+
+> Konfigurasi lain dengan platform Topway TS-series dan CAN box 【entity-GM¦canonical_name=GM】 Raise kemungkinan kompatibel, namun belum teruji.
+
+### 🏗 Arsitektur Alur Data (Data Flow Architecture)
 
 ```mermaid
 graph TD
     A["🚗 Sensor Kendaraan GM"] --> B["🔌 CANbox Decoder Hardware (GM308)"]
-    B --> C["⚙️ Driver Serial Head Unit (com.tw.canuart / TWUtil)"]
+    B --> C["⚙ Driver Serial Head Unit (com.tw.canuart / TWUtil)"]
     
     C -->|"IPC Binder Connection"| D["🏢 com.tw.carinfoservice (Service System)"]
     C -->|"Direct Serial Stream (Channel 1281)"| E["⚡ TWUtil Serial Input"]
@@ -54,9 +70,9 @@ graph TD
 - **Sisa Umur Oli / Oil Life (%)**
 - **Live Labeled Log Viewer (Monitoring Raw CAN Frames)**
 
-### 🛠️ Komunikasi Hardware & Service
+### 🛠 Komunikasi Hardware & Service
 
-1. **TWUtil Serial CANbus (`android.tw.john.TWUtil`)**
+1. **TWUtil Serial CANbus (`【entity-android¦canonical_name=Android】.tw.john.TWUtil`)**
    - Listener channel: `1281`
    - Command Request: Frame `49`, `50`, `74`
 2. **CarInfoService AIDL IPC (`com.tw.carinfoservice`)**
@@ -86,12 +102,28 @@ Dilarang menyalin, menjiplak, menyebarluaskan, atau memperjualbelikan ulang seca
 
 An Android application specifically designed for Android Head Units (Topway / TW platform) to read and display real-time GM (General Motors) vehicle sensor data via hardware CANbus serial communication and System Service AIDL.
 
-### 🏗️ Data Flow Architecture
+### 🧪 Tested Environment
+
+This application was developed and tested on the following configuration:
+
+| Component | Detail |
+| :--- | :--- |
+| **Head Unit** | Topway TS18, UIS8581A (octa-core Cortex-A55 @ 1.6 GHz), 3 GB RAM / 32 GB storage, 1024x600 |
+| **Android Version** | 10.0 |
+| **System Version** | `TS18.2.2_20241210.165912_WINDOW-THEME1` |
+| **MCU Version** | `Ts18.1.1-100-801-A5489D-251226(FT072)` |
+| **CAN Version** | `GM-RZ-09-0014-N1` |
+| **CarSetting Version** | `master_1025_241209` |
+| **Car** | Chevrolet Trax 2016 LTZ 1.4 with GM Raise CAN box |
+
+> Other configurations using the Topway TS-series platform with a GM Raise CAN box may be compatible, but have not been tested.
+
+### 🏗 Data Flow Architecture
 
 ```mermaid
 graph TD
     A["🚗 GM Vehicle Sensors"] --> B["🔌 CANbox Decoder Hardware (GM308)"]
-    B --> C["⚙️ Head Unit Serial Driver (com.tw.canuart / TWUtil)"]
+    B --> C["⚙ Head Unit Serial Driver (com.tw.canuart / TWUtil)"]
     
     C -->|"IPC Binder Connection"| D["🏢 com.tw.carinfoservice (System Service)"]
     C -->|"Direct Serial Stream (Channel 1281)"| E["⚡ TWUtil Serial Input"]
@@ -117,7 +149,7 @@ graph TD
      │                                │
      └───────┬────────────────────────┘
              ▼
-  [ CANbus GM Vehicle App ]
+  [ CANbus 【entity-GM¦canonical_name=GM】 Vehicle App ]
   (Dashboard Monitor Application)
 ```
 
@@ -132,7 +164,7 @@ graph TD
 - **Oil Life Remaining (%)**
 - **Live Labeled Log Viewer (Raw CAN Frame Debugger)**
 
-### 🛠️ Hardware & Service Communication
+### 🛠 Hardware & Service Communication
 
 1. **TWUtil Serial CANbus (`android.tw.john.TWUtil`)**
    - Listener Channel: `1281`
