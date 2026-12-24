@@ -1,0 +1,18 @@
+# Build & compilation outputs
+build/
+bin/
+gen/
+out/
+*.apk
+*.dex
+*.class
+*.jar
+*.idsig
+
+# IDE & OS files
+.idea/
+*.iml
+.gradle/
+local.properties
+.DS_Store
+Thumbs.db
