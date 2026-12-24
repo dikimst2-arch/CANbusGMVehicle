@@ -8,6 +8,17 @@
 
 Aplikasi Android khusus Head Unit Android (platform Topway / TW) untuk membaca dan menampilkan data real-time sensor kendaraan GM (General Motors) melalui komunikasi serial CANbus hardware dan System Service AIDL.
 
+Aplikasi ini membaca data sensor GM secara real-time melalui hardware CANbus bawaan head unit, **tanpa adapter ELM327**:
+
+- RPM mesin
+- Tegangan aki
+- Suhu coolant
+- Level bahan bakar
+- Suhu oli mesin
+- Suhu oli transmisi
+- Sisa umur oli
+- Raw CAN frame log
+
 ### 🧪 Lingkungan Pengujian (Tested Environment)
 
 Aplikasi ini dikembangkan dan diuji langsung pada konfigurasi berikut:
@@ -20,9 +31,9 @@ Aplikasi ini dikembangkan dan diuji langsung pada konfigurasi berikut:
 | **MCU Version** | `Ts18.1.1-100-801-A5489D-251226(FT072)` |
 | **CAN Version** | `GM-RZ-09-0014-N1` |
 | **CarSetting Version** | `master_1025_241209` |
-| **Mobil** | 【entity-Chevrolet¦canonical_name=Chevrolet】 Trax 2016 LTZ 1.4 with 【entity-GM¦canonical_name=GM】 Raise CAN box |
+| **Mobil** | 【entity-Chevrolet¦canonical_name=Chevrolet】 Trax 2016 LTZ 1.4 with GM Raise CAN box |
 
-> Konfigurasi lain dengan platform Topway TS-series dan CAN box 【entity-GM¦canonical_name=GM】 Raise kemungkinan kompatibel, namun belum teruji.
+> Konfigurasi lain dengan platform Topway TS-series dan CAN box GM Raise kemungkinan kompatibel, namun belum teruji.
 
 ### 🏗 Arsitektur Alur Data (Data Flow Architecture)
 
@@ -40,7 +51,7 @@ graph TD
 
 #### Diagram Alur Teks (Text Flowchart):
 ```
-  [ Sensor Kendaraan GM ]
+  [ Sensor Kendaraan 【entity-GM¦canonical_name=GM】 ]
              │
              ▼
   [ CANbox Decoder HW (GM308) ]
@@ -102,6 +113,17 @@ Dilarang menyalin, menjiplak, menyebarluaskan, atau memperjualbelikan ulang seca
 
 An Android application specifically designed for Android Head Units (Topway / TW platform) to read and display real-time GM (General Motors) vehicle sensor data via hardware CANbus serial communication and System Service AIDL.
 
+It reads real-time GM sensor data through the head unit's existing CANbus hardware, **without an ELM327 adapter**:
+
+- Engine RPM
+- Battery voltage
+- Coolant temperature
+- Fuel level
+- Engine oil temperature
+- Transmission oil temperature
+- Oil life remaining
+- Raw CAN frame log
+
 ### 🧪 Tested Environment
 
 This application was developed and tested on the following configuration:
@@ -134,7 +156,7 @@ graph TD
 
 #### Text Flowchart:
 ```
-  [ GM Vehicle Sensors ]
+  [ 【entity-GM¦canonical_name=GM】 Vehicle Sensors ]
              │
              ▼
   [ CANbox Decoder HW (GM308) ]
@@ -149,7 +171,7 @@ graph TD
      │                                │
      └───────┬────────────────────────┘
              ▼
-  [ CANbus 【entity-GM¦canonical_name=GM】 Vehicle App ]
+  [ CANbus GM Vehicle App ]
   (Dashboard Monitor Application)
 ```
 
